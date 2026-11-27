@@ -1,7 +1,7 @@
 # Dual-Mode Design Systems & Product Showcase
 > **Independent Concept Case Studies in Systems Architecture, UI/UX, and Marketing Design**
 
-[![GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-blue?style=flat-square)](https://shaby.github.io/design-systems-portfolio/)
+[![GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-blue?style=flat-square)](https://suhaibshaik2917.github.io/design-systems-portfolio/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![WCAG AA](https://img.shields.io/badge/Accessibility-WCAG%20AA%20Compliant-green?style=flat-square)](#accessibility)
 
