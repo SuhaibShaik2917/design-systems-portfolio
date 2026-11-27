@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piece 3: Linear Feature Announcement Marketing Creative — Social Launch Card</title>
+<style>
+  :root {
+    --bg-void: #08090a;
+    --surface-card: #0f1011;
+    --surface-elevated: #151618;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(94, 106, 210, 0.35);
+    --accent-primary: #5e6ad2;
+    --accent-hover: #7170ff;
+    --accent-glow: rgba(94, 106, 210, 0.14);
+    --text-primary: #f7f8f8;
+    --text-secondary: #8a8f98;
+    --text-muted: #62666d;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Berkeley Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+    --color-success: #27c93f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #030404;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 1200x675 Social Banner Card (16:9) */
+  .social-card {
+    width: 1200px;
+    height: 675px;
+    background-color: var(--bg-void);
+    border: 1px solid var(--border-hairline);
+    border-radius: 16px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 32px 100px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Atmospheric Radial Ambient Glow */
+  .ambient-glow {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -100px;
+    top: -100px;
+    background: radial-gradient(circle, rgba(94, 106, 210, 0.16) 0%, rgba(113, 112, 255, 0.04) 50%, transparent 75%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ambient-glow-secondary {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    left: 20%;
+    bottom: -150px;
+    background: radial-gradient(circle, rgba(94, 106, 210, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Structural Grid Lines */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Main Container Layout */
+  .card-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 560px 1fr;
+    gap: 48px;
+    padding: 64px;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+
+  /* Left Column: Typography & Messaging */
+  .copy-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .top-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #5e6ad2 0%, #3e479a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px rgba(94, 106, 210, 0.4);
+  }
+
+  .logo-mark svg {
+    width: 14px;
+    height: 14px;
+    fill: #ffffff;
+  }
+
+  .release-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-hover);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .release-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-hover);
+    box-shadow: 0 0 8px var(--accent-hover);
+  }
+
+  .headline-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: auto 0;
+  }
+
+  .main-headline {
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    color: var(--text-primary);
+  }
+
+  .supporting-copy {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 480px;
+    letter-spacing: -0.15px;
+  }
+
+  .footer-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cta-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-primary);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-hairline);
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .cta-link span {
+    color: var(--accent-hover);
+  }
+
+  .disclaimer-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #e5a842;
+    background: rgba(229, 168, 66, 0.08);
+    border: 1px solid rgba(229, 168, 66, 0.22);
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+  }
+
+  /* Right Column: Hero UI Artifact */
+  .visual-column {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Floating UI Stack */
+  .hero-mockup-card {
+    width: 480px;
+    background: var(--surface-card);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 
+      0 24px 60px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(94, 106, 210, 0.15),
+      0 0 40px rgba(94, 106, 210, 0.12);
+    position: relative;
+    backdrop-filter: blur(12px);
+  }
+
+  .mockup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-hairline);
+    padding-bottom: 14px;
+  }
+
+  .mockup-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pulse-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-hover);
+    box-shadow: 0 0 8px var(--accent-hover);
+  }
+
+  .cycle-chip {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .issue-spotlight {
+    background: var(--surface-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .spotlight-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .spotlight-id {
+    color: var(--accent-hover);
+    font-weight: 600;
+  }
+
+  .spotlight-title {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+  }
+
+  .spotlight-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .agent-chip {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: #a5adff;
+    background: rgba(94, 106, 210, 0.16);
+    border: 1px solid rgba(94, 106, 210, 0.35);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .agent-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #7170ff;
+  }
+
+  .pr-indicator {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-success);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Metric summary bar */
+  .metric-bar-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .metric-mini-tile {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-hairline);
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mini-label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .mini-val {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+
+  .mini-val span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="social-card">
+  <!-- Atmospheric Glow Layers -->
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow-secondary"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Content Layout -->
+  <div class="card-content">
+    <!-- Left Column: Copy & Identity -->
+    <div class="copy-column">
+      <div class="top-meta">
+        <div class="logo-mark">
+          <svg viewBox="0 0 100 100">
+            <path d="M15 15 L85 15 L85 85 L15 85 Z" fill="none" stroke="currentColor" stroke-width="12" />
+            <path d="M15 85 L85 15" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="release-tag">Linear System Release 2026.4</div>
+      </div>
+
+      <div class="headline-group">
+        <h1 class="main-headline">Purpose-built for planning and building products with AI agents.</h1>
+        <p class="supporting-copy">
+          Integrate autonomous engineering agents directly into active sprint cycles, triage queues, and pull request reviews with keyboard-driven speed.
+        </p>
+      </div>
+
+      <div class="footer-action-row">
+        <div class="cta-link">
+          <span>linear.app/agents</span> →
+        </div>
+        <div class="disclaimer-badge">SELF-INITIATED PORTFOLIO CONCEPT</div>
+      </div>
+    </div>
+
+    <!-- Right Column: Hero Product Artwork -->
+    <div class="visual-column">
+      <div class="hero-mockup-card">
+        <div class="mockup-header">
+          <div class="mockup-title">
+            <span class="pulse-indicator"></span>
+            <span>AUTONOMOUS AGENT TRIAGE</span>
+          </div>
+          <span class="cycle-chip">Cycle 42 Active</span>
+        </div>
+
+        <div class="issue-spotlight">
+          <div class="spotlight-top">
+            <span class="spotlight-id">LIN-812</span>
+            <span style="color: var(--text-muted);">8 Points</span>
+          </div>
+          <div class="spotlight-title">
+            Refactor agent branch reconciliation for speculative automated merges
+          </div>
+          <div class="spotlight-bottom">
+            <div class="agent-chip">
+              <span class="agent-dot"></span>
+              <span>Agent Devin</span>
+            </div>
+            <div class="pr-indicator">
+              <span>✓ PR #1428 Passing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-bar-row">
+          <div class="metric-mini-tile">
+            <span class="mini-label">Cycle Completion</span>
+            <div class="mini-val">86% <span>completed</span></div>
+          </div>
+          <div class="metric-mini-tile">
+            <span class="mini-label">Automated Triage</span>
+            <div class="mini-val">142 <span>issues</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

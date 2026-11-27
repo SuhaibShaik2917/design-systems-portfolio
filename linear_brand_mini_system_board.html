@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Brand Mini-System Board — Self-Initiated Portfolio Concept</title>
+<style>
+  :root {
+    --bg-void: #08090a;
+    --surface-1: #0f1011;
+    --surface-2: #141516;
+    --surface-3: #1b1c1e;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.12);
+    --accent-primary: #5e6ad2;
+    --accent-hover: #7170ff;
+    --accent-subtle: rgba(94, 106, 210, 0.15);
+    --text-primary: #f7f8f8;
+    --text-secondary: #8a8f98;
+    --text-muted: #62666d;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Berkeley Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .board-container {
+    width: 1440px;
+    background: #0b0c0e;
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Header Bar */
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-hairline);
+    padding-bottom: 24px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #5e6ad2 0%, #3e479a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 16px rgba(94, 106, 210, 0.35);
+  }
+
+  .logo-mark svg {
+    width: 18px;
+    height: 18px;
+    fill: #ffffff;
+  }
+
+  .wordmark-group h1 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+    color: var(--text-primary);
+  }
+
+  .wordmark-group p {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .header-meta {
+    text-align: right;
+  }
+
+  .disclaimer-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: #e5a842;
+    background: rgba(229, 168, 66, 0.08);
+    border: 1px solid rgba(229, 168, 66, 0.25);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    letter-spacing: 0.4px;
+  }
+
+  .meta-subtext {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  /* Main Grid */
+  .board-body {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 36px;
+  }
+
+  /* Left Column: Tokens (Color & Type) */
+  .tokens-column {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-hairline);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .swatch-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-hairline);
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .color-pill {
+    height: 38px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .swatch-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .swatch-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .type-specimen {
+    background: var(--surface-1);
+    border: 1px solid var(--border-hairline);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .type-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .type-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .type-role {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--accent-hover);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .type-sample-display {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.8px;
+    color: var(--text-primary);
+  }
+
+  .type-sample-body {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .type-sample-mono {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 6px 8px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  /* Right Column: UI & Stat-Tile Mockups */
+  .components-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .linear-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-hairline);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+    position: relative;
+    transition: border-color 0.2s ease;
+  }
+
+  .linear-card:hover {
+    border-color: var(--border-subtle);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .card-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .status-active { background-color: #27c93f; box-shadow: 0 0 6px rgba(39, 201, 63, 0.5); }
+  .status-progress { background-color: #e5a842; box-shadow: 0 0 6px rgba(229, 168, 66, 0.5); }
+  .status-agent { background-color: var(--accent-hover); box-shadow: 0 0 6px rgba(113, 112, 255, 0.6); }
+
+  .tile-metric {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -1.2px;
+    color: var(--text-primary);
+    margin: 8px 0 4px 0;
+  }
+
+  .tile-metric span {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0;
+    margin-left: 4px;
+  }
+
+  .tile-description {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    margin-top: 14px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-hover));
+    border-radius: 2px;
+  }
+
+  /* Interactive Issue Component */
+  .issue-row-component {
+    background: var(--surface-1);
+    border: 1px solid var(--border-hairline);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .issue-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-hairline);
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+
+  .issue-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .issue-id {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  .issue-title {
+    color: var(--text-primary);
+    font-weight: 450;
+  }
+
+  .issue-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .badge-agent {
+    background: var(--accent-subtle);
+    color: #a5adff;
+    border: 1px solid rgba(94, 106, 210, 0.3);
+  }
+
+  /* Footer rationale */
+  .board-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="board-container">
+  <!-- Header Bar -->
+  <div class="board-header">
+    <div class="brand-lockup">
+      <div class="logo-mark">
+        <svg viewBox="0 0 100 100">
+          <path d="M15 15 L85 15 L85 85 L15 85 Z" fill="none" stroke="currentColor" stroke-width="12" />
+          <path d="M15 85 L85 15" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wordmark-group">
+        <h1>Linear Design System Foundations</h1>
+        <p>Achromatic Surface Ladder & Information Density Spec</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="disclaimer-badge">SELF-INITIATED PORTFOLIO CONCEPT</div>
+      <div class="meta-subtext">Target: Design Lead Review | Role Mode: Product Designer (Design Systems)</div>
+    </div>
+  </div>
+
+  <!-- Body Grid -->
+  <div class="board-body">
+    <!-- Left: Color & Type Foundations -->
+    <div class="tokens-column">
+      <div>
+        <div class="section-label">Core Color Tokens</div>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="color-pill" style="background-color: #08090a;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Void Canvas</span>
+              <span class="swatch-hex">#08090A</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="color-pill" style="background-color: #141516;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Surface Level 2</span>
+              <span class="swatch-hex">#141516</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="color-pill" style="background-color: #5e6ad2;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Brand Indigo</span>
+              <span class="swatch-hex">#5E6AD2</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="color-pill" style="background-color: #f7f8f8;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Mercury White</span>
+              <span class="swatch-hex">#F7F8F8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Typography Pairing</div>
+        <div class="type-specimen">
+          <div class="type-row">
+            <span class="type-role">Display / Headings — Inter (-0.035em)</span>
+            <div class="type-sample-display">Purpose-built speed.</div>
+          </div>
+          <div class="type-row">
+            <span class="type-role">Body Text — Inter Regular (13px/1.5)</span>
+            <div class="type-sample-body">Designed for high-performance software teams and autonomous AI agents.</div>
+          </div>
+          <div class="type-row">
+            <span class="type-role">Data / Monospace — Berkeley Mono</span>
+            <span class="type-sample-mono">CYC-42 // 84.6% VELOCITY // ⌘K</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: UI & Stat-Tile Mockups -->
+    <div class="components-column">
+      <div>
+        <div class="section-label">Component System: Performance Stat-Tiles</div>
+        <div class="tiles-grid">
+          <!-- Tile 1 -->
+          <div class="linear-card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag"><span class="status-indicator status-active"></span>Active Cycle</span>
+                <span class="badge-tag">Cycle 42</span>
+              </div>
+              <div class="tile-metric">86%<span>completed</span></div>
+              <p class="tile-description">48 of 56 engineering initiatives resolved within current 2-week sprint window.</p>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 86%;"></div>
+            </div>
+          </div>
+
+          <!-- Tile 2 -->
+          <div class="linear-card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag"><span class="status-indicator status-progress"></span>PR Velocity</span>
+                <span class="badge-tag">GitHub Sync</span>
+              </div>
+              <div class="tile-metric">4.2h<span>avg review</span></div>
+              <p class="tile-description">Mean cycle time from issue triage to automated staging deployment.</p>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 72%;"></div>
+            </div>
+          </div>
+
+          <!-- Tile 3 -->
+          <div class="linear-card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag"><span class="status-indicator status-agent"></span>AI Agent Triage</span>
+                <span class="badge-tag badge-agent">Autonomous</span>
+              </div>
+              <div class="tile-metric">142<span>routed</span></div>
+              <p class="tile-description">Background issues categorized and assigned via integrated coding agents.</p>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 94%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Interactive UI Micro-Pattern: Issue Triage State</div>
+        <div class="issue-row-component">
+          <div class="issue-item">
+            <div class="issue-left">
+              <span class="issue-id">LIN-802</span>
+              <span class="issue-title">Synchronize branch status on pull request squash & merge</span>
+            </div>
+            <div class="issue-badges">
+              <span class="badge-tag badge-agent">Agent Assigned</span>
+              <span class="badge-tag">High</span>
+              <span class="badge-tag">In Progress</span>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-left">
+              <span class="issue-id">LIN-803</span>
+              <span class="issue-title">Calibrate sub-pixel border rendering on 4K retina displays</span>
+            </div>
+            <div class="issue-badges">
+              <span class="badge-tag">Design System</span>
+              <span class="badge-tag">Backlog</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="board-footer">
+    <div>DIMENSIONS: 1440 × 900 PX // RATIO: 16:10 // GRID: 8PX BASE</div>
+    <div>ACCESSIBILITY: WCAG AA CONTRAST COMPLIANT (TEXT ON VOID > 12:1)</div>
+  </div>
+</div>
+
+</body>
+</html>

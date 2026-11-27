@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piece 3: Duolingo Feature Announcement Marketing Creative — Social Launch Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --duo-green: #58cc02;
+    --duo-green-dark: #46a302;
+    --duo-green-light: #89e219;
+    --duo-blue: #1cb0f6;
+    --duo-blue-dark: #1899d6;
+    --duo-orange: #ff9600;
+    --duo-orange-dark: #e58800;
+    --duo-yellow: #ffc800;
+    --duo-purple: #ce82ff;
+    
+    --duo-snow: #ffffff;
+    --duo-polar: #f7f7f7;
+    --duo-swan: #e5e5e5;
+    --duo-wolf: #777777;
+    --duo-eel: #4b4b4b;
+    
+    --font-display: 'Fredoka', -apple-system, sans-serif;
+    --font-ui: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #ebebeb;
+    color: var(--duo-eel);
+    font-family: var(--font-ui);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 1200x675 Social Banner Card (16:9, exact matching size to Linear Piece 3) */
+  .social-card {
+    width: 1200px;
+    height: 675px;
+    background-color: var(--duo-polar);
+    border: 3px solid var(--duo-swan);
+    border-radius: 24px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Playful Ambient Background Circles */
+  .ambient-circle-green {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -80px;
+    top: -120px;
+    background: radial-gradient(circle, rgba(88, 204, 2, 0.12) 0%, rgba(137, 226, 25, 0.03) 60%, transparent 75%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ambient-circle-orange {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: 250px;
+    bottom: -150px;
+    background: radial-gradient(circle, rgba(255, 150, 0, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Subtle Playful Dot Pattern */
+  .bg-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--duo-swan) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Main Container Layout */
+  .card-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 580px 1fr;
+    gap: 40px;
+    padding: 64px 72px;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+
+  /* Left Column: Typography & Messaging */
+  .copy-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .top-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--duo-green);
+    border-bottom: 3px solid var(--duo-green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff;
+  }
+
+  .campaign-tag {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--duo-green-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .headline-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: auto 0;
+  }
+
+  .main-headline {
+    font-family: var(--font-display);
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+    color: var(--duo-eel);
+  }
+
+  .main-headline span {
+    color: var(--duo-green);
+  }
+
+  .supporting-copy {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--duo-wolf);
+    max-width: 480px;
+  }
+
+  .footer-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn-cta {
+    background: var(--duo-green);
+    border: none;
+    border-bottom: 4px solid var(--duo-green-dark);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(88, 204, 2, 0.3);
+  }
+
+  .disclaimer-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: #d97706;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  /* Right Column: Hero Visual Artwork */
+  .visual-column {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Floating Streak Milestone Card */
+  .hero-spotlight-card {
+    width: 440px;
+    background: var(--duo-snow);
+    border: 3px solid var(--duo-swan);
+    border-bottom: 6px solid var(--duo-swan);
+    border-radius: 24px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    position: relative;
+  }
+
+  .spotlight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--duo-swan);
+    padding-bottom: 14px;
+  }
+
+  .streak-badge-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--duo-orange-dark);
+    background: #fff5eb;
+    border: 1.5px solid #ffd8b3;
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+
+  .celebration-box {
+    background: var(--duo-polar);
+    border: 2px solid var(--duo-swan);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .flame-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fff5eb;
+    border: 2px solid #ffd8b3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+
+  .celebration-text-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .celebration-headline {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--duo-eel);
+  }
+
+  .celebration-sub {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--duo-wolf);
+  }
+
+  /* Two-column stat pills */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .metric-box {
+    background: var(--duo-snow);
+    border: 2px solid var(--duo-swan);
+    border-bottom: 4px solid var(--duo-swan);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--duo-wolf);
+    text-transform: uppercase;
+  }
+
+  .metric-num {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--duo-eel);
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="social-card">
+  <!-- Atmospheric Playful Shapes -->
+  <div class="ambient-circle-green"></div>
+  <div class="ambient-circle-orange"></div>
+  <div class="bg-dots"></div>
+
+  <!-- Content Grid -->
+  <div class="card-content">
+    <!-- Left Column: Copy & Identity -->
+    <div class="copy-column">
+      <div class="top-meta">
+        <div class="logo-icon">🦉</div>
+        <span class="campaign-tag">Duolingo Habit Engine</span>
+      </div>
+
+      <div class="headline-group">
+        <h1 class="main-headline">
+          The world's most <span>fun</span> way to build a daily habit.
+        </h1>
+        <p class="supporting-copy">
+          Turn language learning into an unbreakable streak with quick, science-backed lessons, streak freeze shields, and friendly league competition.
+        </p>
+      </div>
+
+      <div class="footer-action-row">
+        <button class="btn-cta">
+          <span>START LEARNING FREE</span>
+          <span>→</span>
+        </button>
+        <div class="disclaimer-badge">SELF-INITIATED PORTFOLIO CONCEPT</div>
+      </div>
+    </div>
+
+    <!-- Right Column: Hero Artwork -->
+    <div class="visual-column">
+      <div class="hero-spotlight-card">
+        <div class="spotlight-header">
+          <div class="streak-badge-chip">
+            <span>🔥</span>
+            <span>STREAK MILESTONE</span>
+          </div>
+          <span style="font-size: 12px; font-weight: 800; color: var(--duo-blue);">SPANISH COURSE</span>
+        </div>
+
+        <div class="celebration-box">
+          <div class="flame-circle">🔥</div>
+          <div class="celebration-text-group">
+            <span class="celebration-headline">100 Day Streak!</span>
+            <span class="celebration-sub">Top 5% of all learners worldwide</span>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <span class="metric-label">Shields Active</span>
+            <span class="metric-num" style="color: var(--duo-blue);">2 Freezes ❄️</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">League Rank</span>
+            <span class="metric-num" style="color: var(--duo-purple);">Diamond #3 💎</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Design Portfolio — Dual Case Study Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090a0c;
+    --surface: #111215;
+    --surface-hover: #16181d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text-primary: #f7f8f8;
+    --text-secondary: #8a8f98;
+    --linear-accent: #5e6ad2;
+    --duo-accent: #58cc02;
+    --font-sans: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    padding: 48px 32px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+  }
+
+  .header-left h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+  }
+
+  .header-left p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    max-width: 640px;
+  }
+
+  .port-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #27c93f;
+    background: rgba(39, 201, 63, 0.1);
+    border: 1px solid rgba(39, 201, 63, 0.3);
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+
+  .case-study-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tag-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .tag-linear {
+    background: rgba(94, 106, 210, 0.15);
+    color: #a5adff;
+    border: 1px solid rgba(94, 106, 210, 0.3);
+  }
+
+  .tag-duo {
+    background: rgba(88, 204, 2, 0.15);
+    color: #89e219;
+    border: 1px solid rgba(88, 204, 2, 0.3);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+    min-height: 240px;
+  }
+
+  .project-card:hover {
+    background: var(--surface-hover);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-role {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 16px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+  }
+
+  .btn-open {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .dims-label {
+    color: var(--text-secondary);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-left">
+      <h1>Product & Visual Design Portfolio</h1>
+      <p>Dual Case Study Showcase: Exploring B2B Developer Systems (Linear) & Consumer Gamification (Duolingo) across Design Systems, Product UI, and Marketing.</p>
+    </div>
+    <div class="port-badge">
+      LIVE SERVER · PORT 8080
+    </div>
+  </header>
+
+  <!-- Section 1: Linear -->
+  <section class="case-study-section">
+    <div class="section-header">
+      <div class="section-title">
+        <span>⚡ Case Study 01: Linear</span>
+        <span class="tag-pill tag-linear">Autonomous AI Agent Workflows</span>
+      </div>
+      <span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);">Dark-Mode Surface Ladders & Keyboard Ergonomics</span>
+    </div>
+
+    <div class="cards-grid">
+      <a href="linear_brand_mini_system_board.html" class="project-card" target="_blank">
+        <div class="card-top">
+          <span class="card-role" style="color: var(--linear-accent);">Piece 1 · Design Systems</span>
+          <h3 class="card-title">Brand System Foundations</h3>
+          <p class="card-desc">Achromatic surface ladders, Inter typography scales, WCAG AA token contrast, and stat-tiles.</p>
+        </div>
+        <div class="card-footer">
+          <span class="dims-label">1440 × 900 (16:10)</span>
+          <span class="btn-open">Open Spec →</span>
+        </div>
+      </a>
+
+      <a href="linear_product_ui_workflow_screen.html" class="project-card" target="_blank">
+        <div class="card-top">
+          <span class="card-role" style="color: var(--linear-accent);">Piece 2 · Product UI/UX</span>
+          <h3 class="card-title">Cycle 42 & AI Agent Triage</h3>
+          <p class="card-desc">3-pane sprint cycle board integrating autonomous coding agents (Devin/Codex) alongside human engineers.</p>
+        </div>
+        <div class="card-footer">
+          <span class="dims-label">1440 × 900 (16:10)</span>
+          <span class="btn-open">Open UI →</span>
+        </div>
+      </a>
+
+      <a href="linear_feature_announcement_marketing_creative.html" class="project-card" target="_blank">
+        <div class="card-top">
+          <span class="card-role" style="color: var(--linear-accent);">Piece 3 · Marketing Design</span>
+          <h3 class="card-title">AI Agents Feature Launch</h3>
+          <p class="card-desc">High-impact social launch creative translating product components into editorial marketing assets.</p>
+        </div>
+        <div class="card-footer">
+          <span class="dims-label">1200 × 675 (16:9)</span>
+          <span class="btn-open">Open Card →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Section 2: Duolingo -->
+  <section class="case-study-section">
+    <div class="section-header">
+      <div class="section-title">
+        <span>🦉 Case Study 02: Duolingo</span>
+        <span class="tag-pill tag-duo">Habit Engine & Gamification</span>
+      </div>
+      <span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);">Tactile 3D Extrusion & Emotional Retention UX</span>
+    </div>
+
+    <div class="cards-grid">
+      <a href="duolingo_brand_mini_system_board.html" class="project-card" target="_blank">
+        <div class="card-top">
+          <span class="card-role" style="color: var(--duo-accent);">Piece 1 · Design Systems</span>
+          <h3 class="card-title">Gamified System Foundations</h3>
+          <p class="card-desc">Feather Green tokens, Fredoka/Nunito typography, extruded 3D button physics, and gamified stat-tiles.</p>
+        </div>
+        <div class="card-footer">
+          <span class="dims-label">1440 × 900 (16:10)</span>
+          <span class="btn-open">Open Spec →</span>
+        </div>
+      </a>
+
+      <a href="duolingo_core_gamification_ui_screen.html" class="project-card" target="_blank">
+        <div class="card-top">
+          <span class="card-role" style="color: var(--duo-accent);">Piece 2 · Product UI/UX</span>
+          <h3 class="card-title">100-Day Streak Milestone</h3>
+          <p class="card-desc">High-emotion celebration modal, snake lesson path, live currency counters, and daily quest progress.</p>
+        </div>
+        <div class="card-footer">
+          <span class="dims-label">1440 × 900 (16:10)</span>
+          <span class="btn-open">Open UI →</span>
+        </div>
+      </a>
+
+      <a href="duolingo_feature_announcement_marketing_creative.html" class="project-card" target="_blank">
+        <div class="card-top">
+          <span class="card-role" style="color: var(--duo-accent);">Piece 3 · Marketing Design</span>
+          <h3 class="card-title">Streak Engine Launch Card</h3>
+          <p class="card-desc">Playful social marketing creative featuring floating streak milestones and accessible consumer palettes.</p>
+        </div>
+        <div class="card-footer">
+          <span class="dims-label">1200 × 675 (16:9)</span>
+          <span class="btn-open">Open Card →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>

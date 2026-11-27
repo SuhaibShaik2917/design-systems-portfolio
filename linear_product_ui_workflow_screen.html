@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piece 2: Linear Product UI Workflow Screen — Cycle 42 & Agent Triage</title>
+<style>
+  :root {
+    --bg-void: #08090a;
+    --surface-sidebar: #0b0c0e;
+    --surface-card: #0f1011;
+    --surface-card-hover: #141516;
+    --surface-elevated: #1b1c1e;
+    --border-hairline: rgba(255, 255, 255, 0.07);
+    --border-focus: rgba(255, 255, 255, 0.16);
+    --accent-primary: #5e6ad2;
+    --accent-hover: #7170ff;
+    --accent-subtle: rgba(94, 106, 210, 0.15);
+    --text-primary: #f7f8f8;
+    --text-secondary: #8a8f98;
+    --text-muted: #62666d;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Berkeley Mono', 'SF Mono', 'Menlo', 'Consolas', monospace;
+    --color-urgent: #eb5757;
+    --color-high: #f2994a;
+    --color-medium: #e5a842;
+    --color-success: #27c93f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #030404;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* App Window Shell */
+  .app-window {
+    width: 1440px;
+    height: 900px;
+    background-color: var(--bg-void);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.85);
+    position: relative;
+  }
+
+  /* 1. Left Sidebar Navigation (230px) */
+  .sidebar {
+    width: 230px;
+    background-color: var(--surface-sidebar);
+    border-right: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 12px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-top {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .workspace-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .workspace-selector:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .workspace-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .workspace-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: #5e6ad2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .workspace-name {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+  }
+
+  .search-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-hairline);
+    border-radius: 6px;
+    padding: 7px 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .search-trigger kbd {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: var(--text-secondary);
+  }
+
+  .nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 8px 8px 4px 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+  }
+
+  .nav-item.active {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .nav-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-counter {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  .sidebar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    border-top: 1px solid var(--border-hairline);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* 2. Main Content Stage */
+  .main-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Top Navigation Bar */
+  .top-bar {
+    height: 52px;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: var(--bg-void);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .breadcrumb-active {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .cycle-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(39, 201, 63, 0.1);
+    color: var(--color-success);
+    border: 1px solid rgba(39, 201, 63, 0.25);
+    margin-left: 6px;
+  }
+
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .disclaimer-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #e5a842;
+    background: rgba(229, 168, 66, 0.08);
+    border: 1px solid rgba(229, 168, 66, 0.22);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+  }
+
+  .btn-new-issue {
+    background: var(--accent-primary);
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .btn-new-issue kbd {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* Subheader Controls */
+  .sub-controls {
+    height: 44px;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 12px;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .filter-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .filter-pill.active {
+    background: rgba(94, 106, 210, 0.12);
+    border-color: rgba(94, 106, 210, 0.35);
+    color: #a5adff;
+  }
+
+  /* Board Area */
+  .board-viewport {
+    flex: 1;
+    display: flex;
+    overflow-x: auto;
+    background: #090a0c;
+  }
+
+  .columns-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 0 4px;
+  }
+
+  .column-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .col-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .dot-in-progress { background: #e5a842; }
+  .dot-review { background: #5e6ad2; }
+  .dot-done { background: #27c93f; }
+
+  .column-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .issue-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .issue-card:hover {
+    background: var(--surface-card-hover);
+    border-color: var(--border-focus);
+    transform: translateY(-1px);
+  }
+
+  .issue-card.selected {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 1px var(--accent-primary);
+    background: #111215;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .card-id-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .priority-urgent { color: var(--color-urgent); font-weight: 600; }
+  .priority-high { color: var(--color-high); }
+  .priority-med { color: var(--color-medium); }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 1.4;
+    color: var(--text-primary);
+    letter-spacing: -0.15px;
+  }
+
+  .card-branch-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 2px 6px;
+    border-radius: 4px;
+    width: fit-content;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .agent-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    background: rgba(94, 106, 210, 0.15);
+    color: #a5adff;
+    border: 1px solid rgba(94, 106, 210, 0.3);
+    padding: 2px 7px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .agent-pulse {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #7170ff;
+    box-shadow: 0 0 6px #7170ff;
+  }
+
+  .human-assignee {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .avatar-mini {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #2a2e39;
+    border: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+  }
+
+  .card-pts {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  /* 3. Right Inspector Pane (380px) */
+  .inspector {
+    width: 380px;
+    background: var(--surface-sidebar);
+    border-left: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .inspector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .inspector-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .inspector-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-icon {
+    background: transparent;
+    border: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .inspector-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .inspector-title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 12px 8px;
+    font-size: 12px;
+  }
+
+  .meta-label {
+    color: var(--text-muted);
+  }
+
+  .meta-value {
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pr-status-box {
+    background: var(--surface-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pr-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pr-sub {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--color-success);
+  }
+
+  .timeline-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .timeline-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.8px;
+  }
+
+  .timeline-item {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    padding-left: 12px;
+    border-left: 2px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .timeline-item time {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* App Bottom Bar */
+  .app-status-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: #070809;
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  .status-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .shortcut-pill {
+    color: var(--text-secondary);
+  }
+</style>
+</head>
+<body>
+
+<div class="app-window">
+  <!-- 1. Navigation Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="workspace-selector">
+        <div class="workspace-left">
+          <div class="workspace-avatar">L</div>
+          <span class="workspace-name">Linear Core</span>
+        </div>
+        <span style="font-size: 10px; color: var(--text-muted);">▾</span>
+      </div>
+
+      <div class="search-trigger">
+        <span>Search or jump to...</span>
+        <kbd>⌘K</kbd>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Workspace</div>
+        <div class="nav-item">
+          <div class="nav-item-left"><span>📥</span> Triage Inbox</div>
+          <span class="nav-counter">14</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-item-left"><span>📌</span> My Issues</div>
+          <span class="nav-counter">8</span>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-item-left"><span>⚡</span> Active Cycle</div>
+          <span class="nav-counter" style="color: var(--accent-hover);">42</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-item-left"><span>🗺️</span> Roadmaps</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-item-left"><span>🤖</span> AI Agent Fleet</div>
+          <span class="nav-counter">3 active</span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Teams</div>
+        <div class="nav-item">
+          <div class="nav-item-left"><span>#</span> Engineering</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-item-left"><span>#</span> Design Systems</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <span>v2026.4.2</span>
+      <span>Sync: Connected</span>
+    </div>
+  </aside>
+
+  <!-- 2. Main Stage View -->
+  <main class="main-stage">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="breadcrumbs">
+        <span>Engineering</span>
+        <span>/</span>
+        <span>Cycles</span>
+        <span>/</span>
+        <span class="breadcrumb-active">Cycle 42</span>
+        <span class="cycle-badge">Active · 5 days remaining</span>
+      </div>
+
+      <div class="top-bar-right">
+        <div class="disclaimer-pill">SELF-INITIATED PORTFOLIO CONCEPT</div>
+        <button class="btn-new-issue">
+          <span>+ New Issue</span>
+          <kbd>C</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sub-controls Bar -->
+    <div class="sub-controls">
+      <div class="filter-group">
+        <div class="filter-pill active">
+          <span>Assignee: All (Human + Agents)</span>
+        </div>
+        <div class="filter-pill">
+          <span>Priority: High & Urgent</span>
+        </div>
+        <div class="filter-pill">
+          <span>View: Board</span>
+        </div>
+      </div>
+      <div style="color: var(--text-muted); font-family: var(--font-mono); font-size: 11px;">
+        Velocity: 84.6% · 48 / 56 Completed
+      </div>
+    </div>
+
+    <!-- Board Columns -->
+    <div class="board-viewport">
+      <div class="columns-container">
+        <!-- Column 1: In Progress -->
+        <div class="column">
+          <div class="column-header">
+            <div class="column-header-left">
+              <span class="col-dot dot-in-progress"></span>
+              <span>In Progress</span>
+            </div>
+            <span class="column-count">3</span>
+          </div>
+
+          <div class="issue-card">
+            <div class="card-top">
+              <div class="card-id-group">
+                <span class="priority-urgent">▲▲</span>
+                <span>LIN-810</span>
+              </div>
+              <span class="card-pts">5 pts</span>
+            </div>
+            <div class="card-title">Resolve cache invalidation race condition during cycle transition</div>
+            <div class="card-branch-tag">git: fix/cache-race</div>
+            <div class="card-bottom">
+              <div class="human-assignee">
+                <div class="avatar-mini">JD</div>
+                <span>J. Doe</span>
+              </div>
+              <span style="font-size: 11px; color: var(--text-muted);">💬 7</span>
+            </div>
+          </div>
+
+          <div class="issue-card">
+            <div class="card-top">
+              <div class="card-id-group">
+                <span class="priority-high">▲</span>
+                <span>LIN-814</span>
+              </div>
+              <span class="card-pts">3 pts</span>
+            </div>
+            <div class="card-title">Calibrate sub-pixel hairline border contrast on OLED displays</div>
+            <div class="card-branch-tag">git: style/oled-borders</div>
+            <div class="card-bottom">
+              <div class="agent-badge">
+                <span class="agent-pulse"></span>
+                <span>Agent Codex</span>
+              </div>
+              <span style="font-size: 11px; color: var(--text-muted);">💬 2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: In Review -->
+        <div class="column">
+          <div class="column-header">
+            <div class="column-header-left">
+              <span class="col-dot dot-review"></span>
+              <span>In Review (PR Open)</span>
+            </div>
+            <span class="column-count">2</span>
+          </div>
+
+          <!-- Selected Issue Card -->
+          <div class="issue-card selected">
+            <div class="card-top">
+              <div class="card-id-group">
+                <span class="priority-urgent">▲▲</span>
+                <span style="color: var(--accent-hover); font-weight: 600;">LIN-812</span>
+              </div>
+              <span class="card-pts">8 pts</span>
+            </div>
+            <div class="card-title">Refactor agent branch reconciliation for speculative automated merges</div>
+            <div class="card-branch-tag">PR #1428 · ready</div>
+            <div class="card-bottom">
+              <div class="agent-badge">
+                <span class="agent-pulse"></span>
+                <span>Agent Devin</span>
+              </div>
+              <span style="font-size: 11px; color: var(--text-muted);">💬 12</span>
+            </div>
+          </div>
+
+          <div class="issue-card">
+            <div class="card-top">
+              <div class="card-id-group">
+                <span class="priority-med">■</span>
+                <span>LIN-816</span>
+              </div>
+              <span class="card-pts">2 pts</span>
+            </div>
+            <div class="card-title">Implement token export endpoint for Figma Variables sync</div>
+            <div class="card-branch-tag">PR #1431 · checks pass</div>
+            <div class="card-bottom">
+              <div class="human-assignee">
+                <div class="avatar-mini">AL</div>
+                <span>A. Lin</span>
+              </div>
+              <span style="font-size: 11px; color: var(--text-muted);">💬 4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Done -->
+        <div class="column">
+          <div class="column-header">
+            <div class="column-header-left">
+              <span class="col-dot dot-done"></span>
+              <span>Done</span>
+            </div>
+            <span class="column-count">4</span>
+          </div>
+
+          <div class="issue-card" style="opacity: 0.75;">
+            <div class="card-top">
+              <div class="card-id-group">
+                <span style="color: var(--color-success);">✓</span>
+                <span>LIN-802</span>
+              </div>
+              <span class="card-pts">3 pts</span>
+            </div>
+            <div class="card-title" style="text-decoration: line-through; color: var(--text-secondary);">Synchronize branch status on pull request squash & merge</div>
+            <div class="card-bottom">
+              <div class="agent-badge" style="background: rgba(39, 201, 63, 0.1); border-color: rgba(39, 201, 63, 0.25); color: #72e883;">
+                <span>✓ Merged</span>
+              </div>
+              <span style="font-size: 11px; color: var(--text-muted);">Cycle 42</span>
+            </div>
+          </div>
+
+          <div class="issue-card" style="opacity: 0.75;">
+            <div class="card-top">
+              <div class="card-id-group">
+                <span style="color: var(--color-success);">✓</span>
+                <span>LIN-803</span>
+              </div>
+              <span class="card-pts">2 pts</span>
+            </div>
+            <div class="card-title" style="text-decoration: line-through; color: var(--text-secondary);">Telemetry integration for cycle completion forecasting</div>
+            <div class="card-bottom">
+              <div class="human-assignee">
+                <div class="avatar-mini">SK</div>
+                <span>S. Kumar</span>
+              </div>
+              <span style="font-size: 11px; color: var(--text-muted);">Cycle 42</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Right Inspector Pane -->
+      <aside class="inspector">
+        <div class="inspector-header">
+          <span class="inspector-id">ISSUE DETAIL // LIN-812</span>
+          <div class="inspector-actions">
+            <button class="btn-icon">Copy Link</button>
+            <button class="btn-icon">Close ✕</button>
+          </div>
+        </div>
+
+        <div class="inspector-body">
+          <h2 class="inspector-title">Refactor agent branch reconciliation for speculative automated merges</h2>
+
+          <div class="meta-grid">
+            <span class="meta-label">Status</span>
+            <span class="meta-value" style="color: var(--accent-hover);">
+              <span class="col-dot dot-review"></span> In Review
+            </span>
+
+            <span class="meta-label">Assignee</span>
+            <div class="meta-value">
+              <div class="agent-badge">
+                <span class="agent-pulse"></span>
+                <span>Autonomous Agent (Devin)</span>
+              </div>
+            </div>
+
+            <span class="meta-label">Cycle</span>
+            <span class="meta-value">Cycle 42 (Ending Nov 28)</span>
+
+            <span class="meta-label">Estimate</span>
+            <span class="meta-value" style="font-family: var(--font-mono);">8 Points (Complex)</span>
+          </div>
+
+          <div class="pr-status-box">
+            <div class="pr-title">
+              <span>🐙</span> GitHub PR #1428
+            </div>
+            <div class="pr-sub">✓ 14 automated CI checks passing · Ready for Lead Review</div>
+          </div>
+
+          <div class="timeline-section">
+            <div class="timeline-label">Activity & Audit Trail</div>
+            <div class="timeline-item">
+              <time>14:22 · Agent Devin</time>
+              Dispatched automated regression tests across 18 worktree suites. All green.
+            </div>
+            <div class="timeline-item">
+              <time>11:05 · J. Doe</time>
+              Reviewed diff: approved speculative rebase architecture.
+            </div>
+            <div class="timeline-item">
+              <time>09:14 · System</time>
+              Issue auto-assigned to Agent Devin via Triage Routing Rule #4.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer class="app-status-bar">
+      <div class="status-bar-left">
+        <span>MODE: PRODUCT UI WORKFLOW</span>
+        <span class="shortcut-pill"><kbd>⌘K</kbd> Command Palette</span>
+        <span class="shortcut-pill"><kbd>C</kbd> Create Issue</span>
+        <span class="shortcut-pill"><kbd>G</kbd> then <kbd>C</kbd> Go to Cycles</span>
+      </div>
+      <div>
+        <span>DIMENSIONS: 1440 × 900 // RATIO: 16:10</span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+</body>
+</html>

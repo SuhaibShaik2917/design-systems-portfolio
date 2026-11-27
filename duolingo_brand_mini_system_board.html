@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piece 1: Duolingo Brand Mini-System Board — Foundations & Gamified Tokens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --duo-green: #58cc02;
+    --duo-green-dark: #46a302;
+    --duo-green-light: #89e219;
+    --duo-blue: #1cb0f6;
+    --duo-blue-dark: #1899d6;
+    --duo-orange: #ff9600;
+    --duo-orange-dark: #e58800;
+    --duo-yellow: #ffc800;
+    --duo-yellow-dark: #e5a500;
+    --duo-red: #ff4b4b;
+    --duo-red-dark: #ea2b2b;
+    --duo-purple: #ce82ff;
+    --duo-purple-dark: #a855f7;
+    
+    --duo-snow: #ffffff;
+    --duo-polar: #f7f7f7;
+    --duo-swan: #e5e5e5;
+    --duo-hare: #afafaf;
+    --duo-wolf: #777777;
+    --duo-eel: #4b4b4b;
+    
+    --font-display: 'Fredoka', -apple-system, sans-serif;
+    --font-ui: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #ebebeb;
+    color: var(--duo-eel);
+    font-family: var(--font-ui);
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 1440x900 Board Container */
+  .board-container {
+    width: 1440px;
+    background: var(--duo-polar);
+    border: 2px solid var(--duo-swan);
+    border-radius: 20px;
+    padding: 44px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    position: relative;
+  }
+
+  /* Header Bar */
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--duo-swan);
+    padding-bottom: 20px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--duo-green);
+    border-bottom: 4px solid var(--duo-green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(88, 204, 2, 0.3);
+  }
+
+  .header-titles h1 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--duo-green);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .header-titles p {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--duo-wolf);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .header-meta {
+    text-align: right;
+  }
+
+  .disclaimer-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #d97706;
+    background: #fef3c7;
+    border: 1.5px solid #fcd34d;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  .meta-subtext {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--duo-wolf);
+  }
+
+  /* Main Grid */
+  .board-body {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 36px;
+  }
+
+  /* Left Column: Tokens (Color & Type) */
+  .tokens-column {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .section-label {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--duo-wolf);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: var(--duo-swan);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .swatch-card {
+    background: var(--duo-snow);
+    border: 2px solid var(--duo-swan);
+    border-bottom: 4px solid var(--duo-swan);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .swatch-pill {
+    height: 38px;
+    border-radius: 8px;
+  }
+
+  .swatch-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .swatch-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--duo-eel);
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--duo-wolf);
+    font-weight: 500;
+  }
+
+  /* Typography Specimen */
+  .type-specimen {
+    background: var(--duo-snow);
+    border: 2px solid var(--duo-swan);
+    border-bottom: 4px solid var(--duo-swan);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .type-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--duo-swan);
+  }
+
+  .type-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .type-tag {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--duo-blue);
+    text-transform: uppercase;
+  }
+
+  .sample-display {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--duo-eel);
+    line-height: 1.15;
+  }
+
+  .sample-body {
+    font-family: var(--font-ui);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--duo-wolf);
+    line-height: 1.4;
+  }
+
+  /* Right Column: Gamified UI Tokens & Components */
+  .components-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* 3D Button System Section */
+  .btn-system-card {
+    background: var(--duo-snow);
+    border: 2px solid var(--duo-swan);
+    border-bottom: 4px solid var(--duo-swan);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .buttons-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* Duolingo Signature 3D Extruded Buttons */
+  .duo-btn {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 12px 24px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.1s ease;
+  }
+
+  .duo-btn-green {
+    background: var(--duo-green);
+    color: #fff;
+    border-bottom: 4px solid var(--duo-green-dark);
+  }
+
+  .duo-btn-green:hover {
+    background: var(--duo-green-light);
+  }
+
+  .duo-btn-green:active {
+    transform: translateY(2px);
+    border-bottom: 2px solid var(--duo-green-dark);
+  }
+
+  .duo-btn-blue {
+    background: var(--duo-blue);
+    color: #fff;
+    border-bottom: 4px solid var(--duo-blue-dark);
+  }
+
+  .duo-btn-white {
+    background: var(--duo-snow);
+    color: var(--duo-blue);
+    border: 2px solid var(--duo-swan);
+    border-bottom: 4px solid var(--duo-swan);
+  }
+
+  /* Gamified Stat-Tiles Grid */
+  .gamification-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .gamify-tile {
+    background: var(--duo-snow);
+    border: 2px solid var(--duo-swan);
+    border-bottom: 4px solid var(--duo-swan);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+  }
+
+  .tile-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tile-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .icon-streak { background: #fff5eb; color: var(--duo-orange); }
+  .icon-xp { background: #fefce8; color: var(--duo-yellow-dark); }
+  .icon-league { background: #f3e8ff; color: var(--duo-purple-dark); }
+
+  .tile-metric-value {
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--duo-eel);
+    margin: 8px 0 2px 0;
+  }
+
+  .tile-metric-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--duo-eel);
+  }
+
+  .tile-metric-subtext {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--duo-wolf);
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+
+  /* Lesson Node Micro-Component */
+  .lesson-node-preview {
+    background: var(--duo-snow);
+    border: 2px solid var(--duo-swan);
+    border-bottom: 4px solid var(--duo-swan);
+    border-radius: 16px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .node-stepper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .circular-node {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    position: relative;
+  }
+
+  .node-active {
+    background: var(--duo-green);
+    border-bottom: 5px solid var(--duo-green-dark);
+    box-shadow: 0 4px 12px rgba(88, 204, 2, 0.4);
+  }
+
+  .node-completed {
+    background: var(--duo-yellow);
+    border-bottom: 5px solid var(--duo-yellow-dark);
+  }
+
+  .node-locked {
+    background: var(--duo-swan);
+    border-bottom: 5px solid var(--duo-hare);
+    color: var(--duo-wolf);
+  }
+
+  .crown-badge {
+    position: absolute;
+    top: -8px;
+    right: -4px;
+    font-size: 13px;
+  }
+
+  /* Board Footer */
+  .board-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--duo-swan);
+    padding-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--duo-wolf);
+  }
+</style>
+</head>
+<body>
+
+<div class="board-container">
+  <!-- Header Bar -->
+  <header class="board-header">
+    <div class="brand-lockup">
+      <div class="logo-icon">🦉</div>
+      <div class="header-titles">
+        <h1>Duolingo Design System Foundations</h1>
+        <p>Light-Mode Gamification Tokens & 3D Extrusion Spec</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="disclaimer-badge">SELF-INITIATED PORTFOLIO CONCEPT</div>
+      <div class="meta-subtext">Target: Design Lead Review | Role: Product Designer (Design Systems)</div>
+    </div>
+  </header>
+
+  <!-- Board Body -->
+  <div class="board-body">
+    <!-- Left Column: Color & Typography Tokens -->
+    <div class="tokens-column">
+      <div>
+        <div class="section-label">Core Brand Color Tokens</div>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-pill" style="background: var(--duo-green); border-bottom: 3px solid var(--duo-green-dark);"></div>
+            <div class="swatch-details">
+              <span class="swatch-name">Feather Green</span>
+              <span class="swatch-hex">#58CC02 // Core CTA</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-pill" style="background: var(--duo-polar); border: 2px solid var(--duo-swan);"></div>
+            <div class="swatch-details">
+              <span class="swatch-name">Polar Canvas</span>
+              <span class="swatch-hex">#F7F7F7 // Surface</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-pill" style="background: var(--duo-orange); border-bottom: 3px solid var(--duo-orange-dark);"></div>
+            <div class="swatch-details">
+              <span class="swatch-name">Fox Orange</span>
+              <span class="swatch-hex">#FF9600 // Streak Flame</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-pill" style="background: var(--duo-blue); border-bottom: 3px solid var(--duo-blue-dark);"></div>
+            <div class="swatch-details">
+              <span class="swatch-name">Macaw Blue</span>
+              <span class="swatch-hex">#1CB0F6 // Info & Links</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Typography Scale & Pairing</div>
+        <div class="type-specimen">
+          <div class="type-row">
+            <span class="type-tag">Headings — Feather Bold / Fredoka 700</span>
+            <div class="sample-display">100 Day Streak!</div>
+          </div>
+          <div class="type-row">
+            <span class="type-tag">Body & UI — Duolingo Sans / Nunito 800</span>
+            <div class="sample-body">Practice each day to protect your streak flame from freezing.</div>
+          </div>
+          <div class="type-row">
+            <span class="type-tag">Micro-Tokens / Counters — Nunito Black 900</span>
+            <div style="font-family: var(--font-ui); font-size: 13px; font-weight: 900; color: var(--duo-green-dark);">
+              +15 XP · 5 HEARTS REMAINING · DIAMOND LEAGUE #3
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Extruded Components & Stat-Tiles -->
+    <div class="components-column">
+      <!-- 3D Button Anatomy -->
+      <div class="btn-system-card">
+        <div class="section-label" style="margin-bottom: 0;">Component Anatomy: 3D Extruded Action Buttons</div>
+        <div class="buttons-row">
+          <button class="duo-btn duo-btn-green">
+            <span>START LESSON (+10 XP)</span>
+          </button>
+          <button class="duo-btn duo-btn-blue">
+            <span>EQUIP FREEZE ❄️</span>
+          </button>
+          <button class="duo-btn duo-btn-white">
+            <span>PRACTICE MISTAKES</span>
+          </button>
+        </div>
+        <p style="font-size: 12px; font-weight: 600; color: var(--duo-wolf);">
+          Extrusion spec: 4px solid shadow boundary (`#46a302` on green, `#1899d6` on blue). On active/pressed state, layer translates down 2px with 2px shadow border for tactile feedback.
+        </p>
+      </div>
+
+      <!-- Gamification Stat-Tiles -->
+      <div>
+        <div class="section-label">Gamification Stat-Tiles</div>
+        <div class="gamification-grid">
+          <!-- Tile 1: Streak -->
+          <div class="gamify-tile">
+            <div>
+              <div class="tile-top-row">
+                <span class="tile-metric-label">Streak Status</span>
+                <div class="tile-icon-box icon-streak">🔥</div>
+              </div>
+              <div class="tile-metric-value" style="color: var(--duo-orange-dark);">100</div>
+              <div class="tile-metric-subtext">Active daily streak. Top 5% of all active learners globally.</div>
+            </div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--duo-orange); margin-top: 10px;">
+              2 FREEZES EQUIPPED ❄️
+            </div>
+          </div>
+
+          <!-- Tile 2: Weekly XP -->
+          <div class="gamify-tile">
+            <div>
+              <div class="tile-top-row">
+                <span class="tile-metric-label">Weekly Progress</span>
+                <div class="tile-icon-box icon-xp">⚡</div>
+              </div>
+              <div class="tile-metric-value" style="color: var(--duo-yellow-dark);">1,420</div>
+              <div class="tile-metric-subtext">XP earned this week across 18 completed conversational lessons.</div>
+            </div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--duo-green); margin-top: 10px;">
+              DAILY GOAL MET ✓
+            </div>
+          </div>
+
+          <!-- Tile 3: League Standing -->
+          <div class="gamify-tile">
+            <div>
+              <div class="tile-top-row">
+                <span class="tile-metric-label">League Rank</span>
+                <div class="tile-icon-box icon-league">💎</div>
+              </div>
+              <div class="tile-metric-value" style="color: var(--duo-purple-dark);">#3</div>
+              <div class="tile-metric-subtext">Diamond League tournament. Safe in the promotion zone.</div>
+            </div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--duo-purple); margin-top: 10px;">
+              PROMOTION ZONE
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snake Lesson Path Micro-Pattern -->
+      <div>
+        <div class="section-label">Interactive Path Micro-Pattern: Lesson Node Hierarchy</div>
+        <div class="lesson-node-preview">
+          <div class="node-stepper">
+            <div class="circular-node node-completed">
+              <span>★</span>
+              <span class="crown-badge">👑</span>
+            </div>
+            <span style="font-weight: 800; color: var(--duo-swan);">•••</span>
+            <div class="circular-node node-active">
+              <span>🦉</span>
+            </div>
+            <span style="font-weight: 800; color: var(--duo-swan);">•••</span>
+            <div class="circular-node node-locked">
+              <span>🔒</span>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 13.5px; font-weight: 800; color: var(--duo-eel);">Unit 14: Daily Routines</div>
+            <div style="font-size: 12px; font-weight: 700; color: var(--duo-green);">Lesson 3 of 5 · Ready to Start</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Board Footer -->
+  <footer class="board-footer">
+    <div>DIMENSIONS: 1440 × 900 PX // SYSTEM: LIGHT-MODE CONSUMER GAMIFICATION</div>
+    <div>ACCESSIBILITY: WCAG AA CONTRAST COMPLIANT (FEATHER GREEN ON SNOW > 4.5:1 FOR 14PX+ BOLD)</div>
+  </footer>
+</div>
+
+</body>
+</html>
